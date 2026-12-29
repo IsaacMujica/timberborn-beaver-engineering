@@ -1,0 +1,20 @@
+{
+  "ToolbarSubgroupSpec": {
+    "Id": "BeaverEngineering.Motors",
+    "ToolGroupId": "BlockObjectToolGroupSpec.Power",
+    "TitleLocKey": "BeaverEngineering.Filter.Motors",
+    "Order": 401,
+    "Buildings": [
+      "EngElectriciansHall.Folktails",
+      "EngElectriciansHall.IronTeeth",
+      "EngGridTower.Folktails",
+      "EngGridTower.IronTeeth",
+      "EngMotorMk1.Folktails",
+      "EngMotorMk1.IronTeeth",
+      "EngMotorMk2.Folktails",
+      "EngMotorMk2.IronTeeth",
+      "EngMotorMk3.Folktails",
+      "EngMotorMk3.IronTeeth"
+    ]
+  }
+}

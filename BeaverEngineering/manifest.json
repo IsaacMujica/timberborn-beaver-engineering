@@ -1,0 +1,22 @@
+{
+  "Name": "Beaver Engineering",
+  "Version": "0.6.0.2",
+  "Id": "LocalAI.BeaverEngineering",
+  "MinimumGameVersion": "1.1.2.9",
+  "Description": "Late-game motors, electricians, batteries, a ranked grid and a power plant that grows piece by piece, so that a few beavers can do the work of many.",
+  "RequiredMods": [],
+  "OptionalMods": [
+    {
+      "Id": "eMka.ModSettings",
+      "MinimumVersion": "1.1.1"
+    },
+    {
+      "Id": "LocalAI.TimberbornBetterToolbar",
+      "MinimumVersion": "0.6.8.0"
+    },
+    {
+      "Id": "LocalAI.BeaverKit",
+      "MinimumVersion": "0.4.0.0"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "GoodSpec": {
+    "Id": "RivetedPlate",
+    "BackwardCompatibleIds": [],
+    "ConsumptionEffects": [],
+    "GoodType": "Pileable",
+    "StockpileVisualization": "RivetedPlate",
+    "VisibleContainer": "MetalBlock",
+    "ContainerColor": {
+      "r": 0.0,
+      "g": 0.0,
+      "b": 0.0,
+      "a": 0.0
+    },
+    "ContainerMaterial": "",
+    "CarryingAnimation": "CarryOnArm",
+    "Weight": 3,
+    "GoodGroupId": "Materials",
+    "GoodOrder": 3025,
+    "Icon": "Sprites/BeaverEngineering/RivetedPlateIcon",
+    "ForceImport": false,
+    "DisplayNameLocKey": "Good.RivetedPlate.DisplayName",
+    "PluralDisplayNameLocKey": "Good.RivetedPlate.PluralDisplayName"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "BeaverLookSpec": {
+    "Id": "BeaverEngineering.BadwaterHat.Folktails",
+    "Factions": [
+      "Folktails"
+    ],
+    "Age": "Adult",
+    "Workplaces": [
+      "EngFrothMill.Folktails"
+    ],
+    "Priority": 10,
+    "HatModel": "JobHats/BeaverEngineering.BadwaterHat.Folktails.Model.blueprint"
+  }
+}

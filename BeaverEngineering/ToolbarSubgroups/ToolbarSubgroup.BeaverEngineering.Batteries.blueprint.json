@@ -1,0 +1,20 @@
+{
+  "ToolbarSubgroupSpec": {
+    "Id": "BeaverEngineering.Batteries",
+    "ToolGroupId": "BlockObjectToolGroupSpec.Power",
+    "TitleLocKey": "BeaverEngineering.Filter.Batteries",
+    "Order": 400,
+    "Buildings": [
+      "EngCoilBattery.IronTeeth",
+      "EngCoilBatteryRoofed.IronTeeth",
+      "EngReservoirTub.Folktails",
+      "EngReservoirTubRoofed.Folktails",
+      "EngTubBattery.Folktails",
+      "EngTubBatteryRoofed.Folktails",
+      "EngWeightTower.Folktails",
+      "EngWeightTower.IronTeeth",
+      "EngWeightTowerRoofed.Folktails",
+      "EngWeightTowerRoofed.IronTeeth"
+    ]
+  }
+}

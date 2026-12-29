@@ -1,0 +1,14 @@
+{
+  "BeaverLookSpec": {
+    "Id": "BeaverEngineering.PlateMakerHat.Folktails",
+    "Factions": [
+      "Folktails"
+    ],
+    "Age": "Adult",
+    "Workplaces": [
+      "EngTemplateMaker.Folktails"
+    ],
+    "Priority": 10,
+    "HatModel": "JobHats/BeaverEngineering.PlateMakerHat.Folktails.Model.blueprint"
+  }
+}

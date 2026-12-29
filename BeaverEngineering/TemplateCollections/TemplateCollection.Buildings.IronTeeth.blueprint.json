@@ -1,0 +1,40 @@
+{
+  "TemplateCollectionSpec": {
+    "CollectionId": "Buildings.IronTeeth",
+    "Blueprints#append": [
+      "Buildings/BeaverEngineering/EngMotorMk1/EngMotorMk1.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngMotorMk2/EngMotorMk2.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngMotorMk3/EngMotorMk3.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngElectriciansHall/EngElectriciansHall.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngCoilBattery/EngCoilBattery.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngCoilBatteryRoofed/EngCoilBatteryRoofed.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngWeightTower/EngWeightTower.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngWeightTowerRoofed/EngWeightTowerRoofed.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngTemplateMaker/EngTemplateMaker.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngMachineFloor/EngMachineFloor.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngBoiledGenerator/EngBoiledGenerator.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngFermentingGenerator/EngFermentingGenerator.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngBoostedGenerator/EngBoostedGenerator.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngMediumBoiled/EngMediumBoiled.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngMediumFermenting/EngMediumFermenting.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngLargeBoiled/EngLargeBoiled.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngLargeFermenting/EngLargeFermenting.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngControlHall/EngControlHall.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngCrewRoom/EngCrewRoom.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngRepairShop/EngRepairShop.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngGasDome/EngGasDome.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngBoiler/EngBoiler.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngCoolingTower/EngCoolingTower.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngFuelStore/EngFuelStore.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngFuelTank/EngFuelTank.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngCorridor/EngCorridor.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngCornerRoom/EngCornerRoom.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngGatehouse/EngGatehouse.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngSkyBridge/EngSkyBridge.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngStairTower/EngStairTower.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngDamWheel/EngDamWheel.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngBadwaterEngine/EngBadwaterEngine.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngGridTower/EngGridTower.IronTeeth.blueprint"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "BeaverLookSpec": {
+    "Id": "BeaverEngineering.PlantCrewHat.IronTeeth",
+    "Factions": [
+      "IronTeeth"
+    ],
+    "Age": "Adult",
+    "Workplaces": [
+      "EngControlHall.IronTeeth",
+      "EngCrewRoom.IronTeeth",
+      "EngRepairShop.IronTeeth"
+    ],
+    "Priority": 10,
+    "HatModel": "JobHats/BeaverEngineering.PlantCrewHat.IronTeeth.Model.blueprint"
+  }
+}

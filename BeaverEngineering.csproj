@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Beaver Engineering. Game DLLs are referenced in place (Private=false); nothing from the game is copied into the package. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Version>0.6.0.2</Version>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>BeaverEngineering</RootNamespace>
+    <AssemblyName>BeaverEngineering</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- The Steam library that holds Timberborn: dotnet build -c Release -p:SteamLibrary=D:/SteamLibrary -->
+    <SteamLibrary Condition="'$(SteamLibrary)' == ''">C:/Program Files (x86)/Steam</SteamLibrary>
+    <TimberbornManagedDirectory Condition="'$(TimberbornManagedDirectory)' == ''">$(SteamLibrary)/steamapps/common/Timberborn/Timberborn_Data/Managed</TimberbornManagedDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+    <EmbeddedResource Include="src/ToolbarGroup.txt" LogicalName="ToolbarGroup.txt" />
+    <GameReference Include="Bindito.Core;System.Collections.Immutable;Timberborn.Automation;Timberborn.BaseComponentSystem;Timberborn.BeaverContaminationSystem;Timberborn.Beavers;Timberborn.BehaviorSystem;Timberborn.BlockSystem;Timberborn.BlockingSystem;Timberborn.BlueprintSystem;Timberborn.Bots;Timberborn.Buildings;Timberborn.Carrying;Timberborn.Common;Timberborn.ConstructionSites;Timberborn.Coordinates;Timberborn.CoreUI;Timberborn.DuplicationSystem;Timberborn.Emptying;Timberborn.EnterableSystem;Timberborn.EntityPanelSystem;Timberborn.EntitySystem;Timberborn.GameDistricts;Timberborn.GameFactionSystem;Timberborn.FactionSystem;Timberborn.GoodConsumingBuildingSystem;Timberborn.Goods;Timberborn.InventorySystem;Timberborn.Localization;Timberborn.LocalizationSerialization;Timberborn.MechanicalSystem;Timberborn.ModManagerScene;Timberborn.NeedApplication;Timberborn.Persistence;Timberborn.RelationSystem;Timberborn.ResourceCountingSystem;Timberborn.SingletonSystem;Timberborn.StatusSystem;Timberborn.Stockpiles;Timberborn.TemplateAttachmentSystem;Timberborn.Timbermesh;Timberborn.TimbermeshAnimations;Timberborn.TemplateInstantiation;Timberborn.TemplateSystem;Timberborn.TickSystem;Timberborn.TimeSystem;Timberborn.ToolButtonSystem;Timberborn.WaterBuildings;Timberborn.WaterSystem;Timberborn.WorkSystem;Timberborn.Workshops;Timberborn.WorldPersistence;UnityEngine.CoreModule;UnityEngine.TextRenderingModule;UnityEngine.UIElementsModule" />
+    <Reference Include="@(GameReference)" HintPath="$(TimberbornManagedDirectory)/%(Identity).dll" Private="false" />
+  </ItemGroup>
+</Project>

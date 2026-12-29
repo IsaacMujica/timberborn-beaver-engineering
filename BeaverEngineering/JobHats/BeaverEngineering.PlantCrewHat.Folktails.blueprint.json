@@ -1,0 +1,16 @@
+{
+  "BeaverLookSpec": {
+    "Id": "BeaverEngineering.PlantCrewHat.Folktails",
+    "Factions": [
+      "Folktails"
+    ],
+    "Age": "Adult",
+    "Workplaces": [
+      "EngControlHall.Folktails",
+      "EngCrewRoom.Folktails",
+      "EngRepairShop.Folktails"
+    ],
+    "Priority": 10,
+    "HatModel": "JobHats/BeaverEngineering.PlantCrewHat.Folktails.Model.blueprint"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "BeaverLookSpec": {
+    "Id": "BeaverEngineering.PlateMakerHat.IronTeeth",
+    "Factions": [
+      "IronTeeth"
+    ],
+    "Age": "Adult",
+    "Workplaces": [
+      "EngTemplateMaker.IronTeeth"
+    ],
+    "Priority": 10,
+    "HatModel": "JobHats/BeaverEngineering.PlateMakerHat.IronTeeth.Model.blueprint"
+  }
+}
