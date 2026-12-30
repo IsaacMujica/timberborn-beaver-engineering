@@ -61,6 +61,29 @@ namespace BeaverEngineering
         [Serialize] public float IllnessChancePerHour { get; init; }
     }
 
+    /// <summary>Stands with its back against one generator and helps only that one.</summary>
+    public sealed record BeaverEngineeringGeneratorPartSpec : ComponentSpec
+    {
+        /// <summary>Power, Fuel, Operator, Heat or Health.</summary>
+        [Serialize] public string Kind { get; init; }
+
+        /// <summary>Horsepower on top of the generator's own, burned from its own fuel.</summary>
+        [Serialize] public int ExtraPower { get; init; }
+
+        /// <summary>Share of the fuel that it saves, for as much of the generator's power as it covers.</summary>
+        [Serialize] public float FuelSaved { get; init; }
+
+        /// <summary>Horsepower that one of these looks after: with less fuel, or without an operator.</summary>
+        [Serialize] public int CoversPower { get; init; }
+    }
+
+    /// <summary>A workshop that runs on the heat of the generator behind it.</summary>
+    public sealed record BeaverEngineeringHeatRoomSpec : ComponentSpec
+    {
+        /// <summary>Share of its full power that the generator has to give.</summary>
+        [Serialize] public float LeastShare { get; init; }
+    }
+
     /// <summary>Stops the least important buildings of its grid when power runs short.</summary>
     public sealed record BeaverEngineeringGridTowerSpec : ComponentSpec;
 }

@@ -36,6 +36,7 @@ namespace BeaverEngineering
         private static readonly ComponentKey GeneratorKey = new ComponentKey("BeaverEngineering.Generator");
         private static readonly PropertyKey<int> OrderKey = new PropertyKey<int>("Order");
         private readonly GeneratorLoads _loads;
+        private readonly GeneratorParts _attached;
         private readonly IDayNightCycle _time;
         private readonly ILoc _loc;
         private readonly Dictionary<string, float> _saved = new Dictionary<string, float>();
@@ -51,9 +52,10 @@ namespace BeaverEngineering
         private bool _hasOperator = true;
         private float _burned;
 
-        public LoadFollower(GeneratorLoads loads, IDayNightCycle time, ILoc loc)
+        public LoadFollower(GeneratorLoads loads, GeneratorParts attached, IDayNightCycle time, ILoc loc)
         {
             _loads = loads;
+            _attached = attached;
             _time = time;
             _loc = loc;
         }
@@ -65,8 +67,8 @@ namespace BeaverEngineering
 
         public int NominalPower => _nodeSpec.PowerOutput;
 
-        /// <summary>What it can give now: less in thin badwater, more with a repair shop.</summary>
-        public int FullPower => (int)(_nodeSpec.PowerOutput * Strength * Bonus);
+        /// <summary>What it can give now: less in thin badwater, more with a repair shop or a firebox.</summary>
+        public int FullPower => (int)(_nodeSpec.PowerOutput * Strength * Bonus) + ExtraPower;
 
         /// <summary>From 0 to 1, in quarters.</summary>
         public float Share { get; private set; }
@@ -77,8 +79,79 @@ namespace BeaverEngineering
 
         public bool Ferments => _spec.Ferments;
 
+        public int PartPlaces => _spec.PartPlaces;
+
+        /// <summary>Finished parts with their back against this generator.</summary>
+        internal List<GeneratorPart> Parts { get; } = new List<GeneratorPart>();
+
+        /// <summary>Horsepower from parts that burn their own fuel. A repair shop doesn't raise it.</summary>
+        public int ExtraPower
+        {
+            get
+            {
+                var extra = 0;
+                foreach (var part in Parts)
+                {
+                    if (part.Spec.ExtraPower > 0 && part.Works) extra += part.Spec.ExtraPower;
+                }
+
+                return extra;
+            }
+        }
+
+        /// <summary>Share of its own fuel that parts save. Each covers some of its power.</summary>
+        public float FuelSaved
+        {
+            get
+            {
+                var saved = 0f;
+                var most = 0f;
+                foreach (var part in Parts)
+                {
+                    if (part.Spec.FuelSaved <= 0 || !part.Works) continue;
+                    saved += part.Spec.FuelSaved * part.Spec.CoversPower / NominalPower;
+                    most = part.Spec.FuelSaved;
+                }
+
+                return Math.Min(saved, most);
+            }
+        }
+
+        /// <summary>Horsepower of this generator that runs without an operator.</summary>
+        public int WithoutOperator
+        {
+            get
+            {
+                var covered = 0;
+                var most = 0;
+                foreach (var part in Parts)
+                {
+                    if (part.Spec.Kind != GeneratorParts.Operator || !part.Works) continue;
+                    covered += part.Spec.CoversPower;
+                    most = GeneratorParts.MostWithoutOperator(this, part.Spec);
+                }
+
+                return Math.Min(covered, most);
+            }
+        }
+
+        public bool GuardsHealth
+        {
+            get
+            {
+                foreach (var part in Parts)
+                {
+                    if (part.Spec.Kind == GeneratorParts.Health && part.Works) return true;
+                }
+
+                return false;
+            }
+        }
+
         /// <summary>The badwater engines have a worker of their own.</summary>
-        public bool NeedsOperator => _strength == null;
+        public bool NeedsOperator => !IsBadwaterEngine;
+
+        public bool IsBadwaterEngine => _strength != null;
 
         public bool HasOperator => _hasOperator;
 
@@ -157,12 +230,15 @@ namespace BeaverEngineering
             EnableComponent();
             Node.SetOutputMultiplier(0);
             _loads.Add(this);
+            _attached.Add(this);
             if (_spec.Boils) _fuel.Inventory.InventoryStockChanged += OnStockChanged;
         }
 
         public void OnExitFinishedState()
         {
             _loads.Remove(this);
+            _attached.Remove(this);
+            Parts.Clear();
             if (_spec.Boils) _fuel.Inventory.InventoryStockChanged -= OnStockChanged;
             Share = 0;
             _toggle.PauseConsumption();
@@ -181,10 +257,12 @@ namespace BeaverEngineering
         public override void Tick()
         {
             Share = CanRun && Node.Graph != null ? _loads.ShareFor(Node.Graph) : 0;
-            Node.SetOutputMultiplier(Share * Strength * Bonus);
+            Node.SetOutputMultiplier(Share * (Strength * Bonus + (float)ExtraPower / _nodeSpec.PowerOutput));
             _strength?.Use(Share);
             var burn = Share * Strength;
             if (_domes != null && IsActive && _hasOperator) burn = UseDomes(burn);
+            // Last, so that a dome is not filled with what was saved.
+            burn *= 1 - FuelSaved;
             _burned += burn;
             if (burn > 0 && _burned >= 1)
             {

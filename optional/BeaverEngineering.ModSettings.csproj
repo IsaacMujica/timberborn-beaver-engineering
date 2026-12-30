@@ -3,7 +3,7 @@
     <DebugType>none</DebugType>
     <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <Version>0.6.0.2</Version>
+    <Version>0.7.0.3</Version>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <LangVersion>latest</LangVersion>
     <AssemblyName>BeaverEngineering.ModSettings</AssemblyName>

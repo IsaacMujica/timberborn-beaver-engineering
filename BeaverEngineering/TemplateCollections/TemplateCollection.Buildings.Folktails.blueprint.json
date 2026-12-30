@@ -39,6 +39,11 @@
       "Buildings/BeaverEngineering/EngStairTower/EngStairTower.Folktails.blueprint",
       "Buildings/BeaverEngineering/EngDamWheel/EngDamWheel.Folktails.blueprint",
       "Buildings/BeaverEngineering/EngFrothMill/EngFrothMill.Folktails.blueprint",
+      "Buildings/BeaverEngineering/EngLogFirebox/EngLogFirebox.Folktails.blueprint",
+      "Buildings/BeaverEngineering/EngStrawJacket/EngStrawJacket.Folktails.blueprint",
+      "Buildings/BeaverEngineering/EngDripMinder/EngDripMinder.Folktails.blueprint",
+      "Buildings/BeaverEngineering/EngDryingLoft/EngDryingLoft.Folktails.blueprint",
+      "Buildings/BeaverEngineering/EngReedScreen/EngReedScreen.Folktails.blueprint",
       "Buildings/BeaverEngineering/EngGridTower/EngGridTower.Folktails.blueprint"
     ]
   }

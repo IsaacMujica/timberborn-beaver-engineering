@@ -27,6 +27,9 @@ namespace BeaverEngineering
         /// <summary>Horsepower of the generators that have an operator.</summary>
         public int Running { get; internal set; }
 
+        /// <summary>Horsepower that a drip minder or a steam governor keeps running without one.</summary>
+        public int WithoutOperator { get; internal set; }
+
         /// <summary>Horsepower of the generators that wait for one.</summary>
         public int Waiting { get; internal set; }
 
@@ -302,10 +305,13 @@ namespace BeaverEngineering
                 if (generator.NeedsOperator && generator.IsActive)
                 {
                     // One too big for what is left waits, and a smaller, newer one may still run.
-                    staffed = generator.NominalPower <= left;
+                    var alone = generator.WithoutOperator;
+                    var needed = generator.NominalPower - alone;
+                    staffed = needed <= left;
                     if (staffed)
                     {
-                        left -= generator.NominalPower;
+                        left -= needed;
+                        plant.WithoutOperator += alone;
                         plant.Running += generator.NominalPower;
                     }
                     else

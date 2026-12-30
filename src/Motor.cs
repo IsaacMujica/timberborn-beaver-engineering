@@ -8,6 +8,7 @@ using Timberborn.MechanicalSystem;
 using Timberborn.Persistence;
 using Timberborn.ResourceCountingSystem;
 using Timberborn.StatusSystem;
+using Timberborn.TemplateSystem;
 using Timberborn.TickSystem;
 using Timberborn.TimeSystem;
 using Timberborn.WorkSystem;
@@ -22,6 +23,7 @@ namespace BeaverEngineering
     {
         NoWorkshop,
         SecondMotor,
+        OwnPace,
         Bots,
         Science,
         Paused,
@@ -43,6 +45,7 @@ namespace BeaverEngineering
         private const int TicksBetweenSearches = 20;
         private const float IdleHours = .25f;
         private const string BeaverType = "Beaver";
+        private static readonly string[] GrowingHouses = { "WarmHouse", "LogVat" };
         private const int MostSteps = 24;
         private const float Tiny = .00001f;
         private const float ShortEfficiency = .95f;
@@ -67,6 +70,7 @@ namespace BeaverEngineering
         private float _lastChange;
         private bool _adding;
         private bool _hasPoints;
+        private bool _ownPace;
         private bool _asked;
         private float _shortHours;
         private MotorState _stockMark = MotorState.Working;
@@ -125,6 +129,7 @@ namespace BeaverEngineering
         public MotorState State =>
             SecondMotor ? MotorState.SecondMotor
             : !Workshop ? MotorState.NoWorkshop
+            : _ownPace ? MotorState.OwnPace
             : _workerType.WorkerType != BeaverType ? MotorState.Bots
             : MakesScience ? MotorState.Science
             : !_node.Active ? MotorState.Paused
@@ -134,7 +139,7 @@ namespace BeaverEngineering
             : Working ? MotorState.Working : MotorState.Waiting;
 
         /// <summary>Whether it should get motor points. A paused motor leaves its points to others.</summary>
-        internal bool Asks => Workshop && _node.Active && _workerType.WorkerType == BeaverType && !MakesScience;
+        internal bool Asks => Workshop && _node.Active && _workerType.WorkerType == BeaverType && !_ownPace && !MakesScience;
 
         private bool MakesScience => Workshop.HasCurrentRecipe && Workshop.CurrentRecipe.ProducedSciencePoints > 0;
 
@@ -246,6 +251,7 @@ namespace BeaverEngineering
             _workplace = found.GetComponent<Workplace>();
             _workerType = found.GetComponent<WorkplaceWorkerType>();
             _district = found.GetComponent<DistrictBuilding>();
+            _ownPace = GoesAtItsOwnPace(found);
             Points = _workplace.MaxWorkers * _spec.PointsPerPlace;
             var alone = Math.Max(found.GetComponent<MechanicalNodeSpec>()?.PowerInput ?? 0, _workplace.MaxWorkers * _spec.LeastPowerPerPlace);
             PowerWhenWorking = Mathf.CeilToInt(alone * (_spec.PowerFactor - 1));
@@ -296,6 +302,19 @@ namespace BeaverEngineering
             return null;
         }
 
+        /// <summary>Heat dries wood no faster for a motor, and plants grow no faster: the heat rooms here, and buildings of other mods where plants grow or wood soaks.</summary>
+        private static bool GoesAtItsOwnPace(Manufactory workshop)
+        {
+            if (workshop.HasComponent<HeatRoom>()) return true;
+            var name = workshop.GetComponent<TemplateSpec>()?.TemplateName ?? "";
+            foreach (var growing in GrowingHouses)
+            {
+                if (name.Contains(growing)) return true;
+            }
+
+            return false;
+        }
+
         private void Leave()
         {
             if (!ReferenceEquals(Workshop, null))
@@ -323,7 +342,7 @@ namespace BeaverEngineering
 
             if (e.ProductionProgressChange <= 0) return;
             var share = BeaverShare();
-            if (share <= 0 || MakesScience) return;
+            if (share <= 0 || _ownPace || MakesScience) return;
             _idleHours = 0;
             if (!Working || !_node.ActiveAndPowered) return;
             // The beavers do their own work with all their experience, and the motor adds to the rest of it.

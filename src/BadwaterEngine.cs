@@ -24,6 +24,7 @@ namespace BeaverEngineering
         private Workshop _workshop;
         private Workplace _workplace;
         private float _hours;
+        private LoadFollower _generator;
 
         public BadwaterEngine(IDayNightCycle time, IRandomNumberGenerator random, EffectProbabilityService effects)
         {
@@ -36,8 +37,8 @@ namespace BeaverEngineering
 
         public bool HasWorker => _workshop.CurrentlyWorking;
 
-        /// <summary>Beavers can fall ill here: the setting is on and the game was not started without injuries.</summary>
-        public bool IsRisky => EngineeringSettings.BadwaterIllness && _effects.CanApplyEffects;
+        /// <summary>Beavers can fall ill here: the setting is on, the game was not started without injuries, and no screen or cabin protects them.</summary>
+        public bool IsRisky => EngineeringSettings.BadwaterIllness && _effects.CanApplyEffects && !_generator.GuardsHealth;
 
         public float Strength
         {
@@ -55,6 +56,7 @@ namespace BeaverEngineering
             _water = GetComponent<WaterInput>();
             _workshop = GetComponent<Workshop>();
             _workplace = GetComponent<Workplace>();
+            _generator = GetComponent<LoadFollower>();
         }
 
         public void Use(float share)

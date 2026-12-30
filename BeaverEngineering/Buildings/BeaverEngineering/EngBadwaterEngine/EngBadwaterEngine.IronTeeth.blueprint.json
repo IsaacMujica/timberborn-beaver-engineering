@@ -984,7 +984,9 @@
       }
     ]
   },
-  "BeaverEngineeringLoadFollowerSpec": {},
+  "BeaverEngineeringLoadFollowerSpec": {
+    "PartPlaces": 1
+  },
   "BeaverEngineeringPlantPartSpec": {},
   "BeaverEngineeringPlantWorkplaceSpec": {},
   "BeaverEngineeringBadwaterEngineSpec": {

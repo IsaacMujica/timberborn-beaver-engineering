@@ -477,7 +477,8 @@
   },
   "BeaverEngineeringLoadFollowerSpec": {
     "Boils": false,
-    "Ferments": false
+    "Ferments": false,
+    "PartPlaces": 1
   },
   "BeaverEngineeringPlantPartSpec": {},
   "BeaverEngineeringStandsOnSpec": {

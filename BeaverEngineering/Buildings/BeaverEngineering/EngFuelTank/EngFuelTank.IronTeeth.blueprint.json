@@ -581,6 +581,10 @@
         "Amount": 600
       },
       {
+        "Id": "CanolaOil",
+        "Amount": 300
+      },
+      {
         "Id": "Extract",
         "Amount": 60
       }

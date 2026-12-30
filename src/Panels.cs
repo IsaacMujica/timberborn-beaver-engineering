@@ -141,6 +141,16 @@ namespace BeaverEngineering
             if (plant == null) return;
             if (plant.ExtraPower > 0) _lines.Add(T("Generator.Repair", N(plant.ExtraPower * 100)));
             if (generator.Boils) AddSavings(plant);
+            AddParts(generator);
+        }
+
+        private void AddParts(LoadFollower generator)
+        {
+            if (generator.ExtraPower > 0) _lines.Add(T("Generator.PartPower", N(generator.ExtraPower)));
+            if (generator.FuelSaved > 0) _lines.Add(T("Generator.PartFuel", N(Math.Round(generator.FuelSaved * 100))));
+            if (generator.WithoutOperator > 0 && EngineeringSettings.NeedOperators) _lines.Add(T("Generator.PartOperator", N(generator.WithoutOperator)));
+            if (generator.GuardsHealth) _lines.Add(T("Generator.PartHealth"));
+            _lines.Add(T("Generator.PartPlaces", N(generator.Parts.Count), N(generator.PartPlaces)));
         }
 
         private void AddBadwater(BadwaterEngine engine)
@@ -163,6 +173,7 @@ namespace BeaverEngineering
             if (EngineeringSettings.NeedOperators)
             {
                 _lines.Add(plant.HasControlHall ? T("Plant.Operators", N(plant.Operators), N(plant.Operated)) : T("Plant.NoHall"));
+                if (plant.WithoutOperator > 0) _lines.Add(T("Plant.WithoutOperator", N(plant.WithoutOperator)));
                 if (plant.Waiting > 0) _lines.Add(T("Plant.Waiting", N(plant.Waiting)));
             }
 
@@ -184,5 +195,32 @@ namespace BeaverEngineering
         }
 
         private string T(string key, params object[] values) => string.Format(_loc.T("BeaverEngineering." + key), values);
+    }
+
+    /// <summary>What a part does for the generator behind it, or why it does nothing now.</summary>
+    public sealed class GeneratorPartFragment : TextFragment<GeneratorPart>
+    {
+        private readonly ILoc _loc;
+
+        public GeneratorPartFragment(ILoc loc) => _loc = loc;
+
+        protected override bool IsVisible(GeneratorPart part) => part.Enabled;
+
+        protected override string GetText(GeneratorPart part)
+        {
+            if (!part.Generator) return Lines.Head(T("Needs." + part.Spec.Kind), Lines.Bad);
+            var first = T("AttachedTo", MotorWords.Name(part.Generator));
+            if (!part.HasGoods) return first + "\n" + Lines.Head(T("NoGoods"), Lines.Bad);
+            if (!part.Works) return first + "\n" + Lines.Head(T("Paused"), Lines.Attention);
+            return first + "\n" + (IsBusy(part) ? Lines.Head(T("Works." + part.Spec.Kind), Lines.Good) : Lines.Head(T("Waits." + part.Spec.Kind), Lines.Attention));
+        }
+
+        private static bool IsBusy(GeneratorPart part)
+        {
+            var heat = part.GetComponent<HeatRoom>();
+            return heat ? heat.IsWarm : part.Generator.Share > 0;
+        }
+
+        private string T(string key, params object[] values) => string.Format(_loc.T("BeaverEngineering.Part." + key), values);
     }
 }

@@ -8,7 +8,8 @@
     "Workplaces": [
       "EngControlHall.IronTeeth",
       "EngCrewRoom.IronTeeth",
-      "EngRepairShop.IronTeeth"
+      "EngRepairShop.IronTeeth",
+      "EngHotRoom.IronTeeth"
     ],
     "Priority": 10,
     "HatModel": "JobHats/BeaverEngineering.PlantCrewHat.IronTeeth.Model.blueprint"

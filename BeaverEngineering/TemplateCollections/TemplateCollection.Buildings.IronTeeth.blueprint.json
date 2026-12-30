@@ -15,10 +15,13 @@
       "Buildings/BeaverEngineering/EngBoiledGenerator/EngBoiledGenerator.IronTeeth.blueprint",
       "Buildings/BeaverEngineering/EngFermentingGenerator/EngFermentingGenerator.IronTeeth.blueprint",
       "Buildings/BeaverEngineering/EngBoostedGenerator/EngBoostedGenerator.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngCanolaGenerator/EngCanolaGenerator.IronTeeth.blueprint",
       "Buildings/BeaverEngineering/EngMediumBoiled/EngMediumBoiled.IronTeeth.blueprint",
       "Buildings/BeaverEngineering/EngMediumFermenting/EngMediumFermenting.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngMediumCanola/EngMediumCanola.IronTeeth.blueprint",
       "Buildings/BeaverEngineering/EngLargeBoiled/EngLargeBoiled.IronTeeth.blueprint",
       "Buildings/BeaverEngineering/EngLargeFermenting/EngLargeFermenting.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngLargeCanola/EngLargeCanola.IronTeeth.blueprint",
       "Buildings/BeaverEngineering/EngControlHall/EngControlHall.IronTeeth.blueprint",
       "Buildings/BeaverEngineering/EngCrewRoom/EngCrewRoom.IronTeeth.blueprint",
       "Buildings/BeaverEngineering/EngRepairShop/EngRepairShop.IronTeeth.blueprint",
@@ -34,6 +37,11 @@
       "Buildings/BeaverEngineering/EngStairTower/EngStairTower.IronTeeth.blueprint",
       "Buildings/BeaverEngineering/EngDamWheel/EngDamWheel.IronTeeth.blueprint",
       "Buildings/BeaverEngineering/EngBadwaterEngine/EngBadwaterEngine.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngBlower/EngBlower.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngHeatCoil/EngHeatCoil.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngSteamGovernor/EngSteamGovernor.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngHotRoom/EngHotRoom.IronTeeth.blueprint",
+      "Buildings/BeaverEngineering/EngSealedCabin/EngSealedCabin.IronTeeth.blueprint",
       "Buildings/BeaverEngineering/EngGridTower/EngGridTower.IronTeeth.blueprint"
     ]
   }

@@ -57,6 +57,11 @@ namespace BeaverEngineering
             Bind<PlantStore>().AsTransient();
             Bind<PlantStoreInventory>().AsSingleton();
             Bind<BadwaterEngine>().AsTransient();
+            Bind<GeneratorParts>().AsSingleton();
+            Bind<GeneratorPart>().AsTransient();
+            Bind<HeatRoom>().AsTransient();
+            Bind<GeneratorPartDescriber>().AsTransient();
+            Bind<GeneratorPartFragment>().AsSingleton();
             Bind<GridRules>().AsSingleton();
             Bind<GridTowers>().AsSingleton();
             Bind<GridMember>().AsTransient();
@@ -73,6 +78,7 @@ namespace BeaverEngineering
 
             MultiBind<IBlockObjectValidator>().To<StandsOnValidator>().AsSingleton();
             MultiBind<IBlockObjectValidator>().To<TouchesValidator>().AsSingleton();
+            MultiBind<IBlockObjectValidator>().To<GeneratorPartValidator>().AsSingleton();
             MultiBind<IBlockObjectValidator>().To<FloorFirstValidator>().AsSingleton();
             MultiBind<TemplateModule>().ToProvider<Templates>().AsSingleton();
             MultiBind<EntityPanelModule>().ToProvider<Panels>().AsSingleton();
@@ -104,6 +110,9 @@ namespace BeaverEngineering
                 builder.AddDecorator<BeaverEngineeringPlantWorkplaceSpec, WaitInsideIdlyWorkplaceBehavior>();
                 builder.AddDecorator<BeaverEngineeringGasDomeSpec, GasDome>();
                 builder.AddDecorator<BeaverEngineeringBadwaterEngineSpec, BadwaterEngine>();
+                builder.AddDecorator<BeaverEngineeringGeneratorPartSpec, GeneratorPart>();
+                builder.AddDecorator<BeaverEngineeringGeneratorPartSpec, GeneratorPartDescriber>();
+                builder.AddDecorator<BeaverEngineeringHeatRoomSpec, HeatRoom>();
                 builder.AddDecorator<MechanicalBuilding, GridMember>();
                 builder.AddDecorator<BeaverEngineeringGridTowerSpec, GridTower>();
                 // Every building that sends a signal needs this one: the game's signal panel reads the colour of its light and crashes without it.
@@ -137,19 +146,21 @@ namespace BeaverEngineering
             private readonly WorkshopMotorFragment _workshop;
             private readonly HallFragment _hall;
             private readonly PlantFragment _plant;
+            private readonly GeneratorPartFragment _part;
 
             private readonly DamWheelFragment _wheel;
             private readonly GridTowerFragment _tower;
             private readonly GridMemberFragment _member;
             private readonly BatteryFragment _battery;
 
-            public Panels(MotorFragment motor, WorkshopMotorFragment workshop, HallFragment hall, PlantFragment plant, DamWheelFragment wheel, GridTowerFragment tower, GridMemberFragment member, BatteryFragment battery)
+            public Panels(MotorFragment motor, WorkshopMotorFragment workshop, HallFragment hall, PlantFragment plant, GeneratorPartFragment part, DamWheelFragment wheel, GridTowerFragment tower, GridMemberFragment member, BatteryFragment battery)
             {
                 _battery = battery;
                 _wheel = wheel;
                 _tower = tower;
                 _member = member;
                 _plant = plant;
+                _part = part;
                 _motor = motor;
                 _workshop = workshop;
                 _hall = hall;
@@ -162,6 +173,7 @@ namespace BeaverEngineering
                 builder.AddMiddleFragment(_workshop);
                 builder.AddMiddleFragment(_hall);
                 builder.AddMiddleFragment(_plant);
+                builder.AddMiddleFragment(_part);
                 builder.AddMiddleFragment(_wheel);
                 builder.AddMiddleFragment(_tower);
                 builder.AddMiddleFragment(_battery);

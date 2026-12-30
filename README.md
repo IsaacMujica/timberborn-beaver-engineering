@@ -10,6 +10,7 @@ Beaver Engineering is a Timberborn mod for the very late game: motors, batteries
 
 - Put a motor against a workshop or mine and its beavers do 2, 4 or 8 times the work.
 - Build a power plant on a floor of riveted plates, up to 4,000 hp in one machine.
+- Put parts against a generator for more power, less fuel or fewer operators.
 - Stack batteries on each other, and build a dam with a wheel inside.
 - Decide which buildings stop first when power runs short.
 
@@ -53,12 +54,15 @@ Generators stand on **Machine Floor**. Lay the floor first: a machine waits unti
 | Biofuel Generator | Folktails | 4 × 4 × 3 | 750 hp | 30 biofuel | 30 treated planks, 40 gears, 35 metal blocks | 3,000 |
 | Boiled Water Generator | Both | 4 × 4 × 3 | 750 hp | 4.5 logs, 13.5 water | 30 treated planks, 40 gears, 35 metal blocks | 3,000 |
 | Boosted Fermenting Generator | Both | 4 × 4 × 3 | 750 hp | 4 carrots, 1 catalyst (Folktails) or 4 kohlrabi, 1 extract (Iron Teeth) | 30 treated planks, 40 gears, 35 metal blocks | 1,000 |
+| Canola Generator | Iron Teeth | 4 × 4 × 3 | 750 hp | 4.8 canola oil | 30 treated planks, 40 gears, 35 metal blocks | 3,000 |
 | Fermenting Generator | Both | 4 × 4 × 3 | 750 hp | 12 carrots (Folktails) or 12 kohlrabi (Iron Teeth) | 30 treated planks, 40 gears, 35 metal blocks | 3,000 |
 | Large Biofuel Generator | Folktails | 8 × 8 × 8 | 4,000 hp | 160 biofuel | 150 treated planks, 200 gears, 180 metal blocks | 10,000 |
 | Large Boiled Water Generator | Both | 8 × 8 × 8 | 4,000 hp | 24 logs, 72 water | 150 treated planks, 200 gears, 180 metal blocks | 10,000 |
+| Large Canola Generator | Iron Teeth | 8 × 8 × 8 | 4,000 hp | 19.2 canola oil | 150 treated planks, 200 gears, 180 metal blocks | 10,000 |
 | Large Fermenting Generator | Both | 8 × 8 × 8 | 4,000 hp | 21.3 carrots, 5.33 catalyst (Folktails) or 21.3 kohlrabi, 5.33 extract (Iron Teeth) | 150 treated planks, 200 gears, 180 metal blocks | 10,000 |
 | Medium Biofuel Generator | Folktails | 8 × 4 × 5 | 1,800 hp | 72 biofuel | 70 treated planks, 90 gears, 80 metal blocks | 6,000 |
 | Medium Boiled Water Generator | Both | 8 × 4 × 5 | 1,800 hp | 10.8 logs, 32.4 water | 70 treated planks, 90 gears, 80 metal blocks | 6,000 |
+| Medium Canola Generator | Iron Teeth | 8 × 4 × 5 | 1,800 hp | 9.6 canola oil | 70 treated planks, 90 gears, 80 metal blocks | 6,000 |
 | Medium Fermenting Generator | Both | 8 × 4 × 5 | 1,800 hp | 9.6 carrots, 2.4 catalyst (Folktails) or 9.6 kohlrabi, 2.4 extract (Iron Teeth) | 70 treated planks, 90 gears, 80 metal blocks | 6,000 |
 
 A generator burns only as much as the grid needs. The fuel in the table is for a whole day at full power.
@@ -85,6 +89,33 @@ A generator burns only as much as the grid needs. The fuel in the table is for a
 - **Fuel Store** and **Fuel Tank** hand fuel and water to the generators without haulers.
 - **Gas Dome** keeps up to 18,000 hph of gas for a Fermenting Generator, and stands on its roof.
 
+### Parts for your generators
+
+Set a part with its back against a generator to make that one better. A small generator has room for one, a medium one for two and a large one for four. A part can't block the generator's door.
+
+| Building | Faction | Size | Workers | Uses in a full day | Cost | Science |
+|---|---|---|---|---|---|---|
+| Log Firebox | Folktails | 2 × 2 × 3 |  | 2 logs | 15 treated planks, 15 gears, 20 metal blocks | 2,500 |
+| Blower | Iron Teeth | 2 × 2 × 3 |  | 0.5 grease | 15 gears, 15 metal parts, 20 metal blocks | 2,500 |
+| Straw Jacket | Folktails | 2 × 2 × 3 |  |  | 30 planks, 10 treated planks, 5 metal blocks | 2,000 |
+| Heat Coil | Iron Teeth | 2 × 2 × 3 |  |  | 15 metal parts, 5 metal blocks | 2,000 |
+| Drip Minder | Folktails | 2 × 2 × 3 |  | 0.5 gears | 20 planks, 30 gears, 10 metal blocks | 3,500 |
+| Steam Governor | Iron Teeth | 2 × 2 × 3 |  | 0.25 grease | 20 gears, 20 metal parts, 10 metal blocks | 3,500 |
+| Drying Loft | Folktails | 2 × 4 × 3 | 1 |  | 40 planks, 20 gears, 10 metal blocks | 3,000 |
+| Hot Room | Iron Teeth | 2 × 4 × 3 | 1 |  | 30 planks, 20 gears, 15 metal parts | 3,000 |
+| Reed Screen | Folktails | 2 × 2 × 3 |  |  | 30 planks, 10 treated planks | 1,500 |
+| Sealed Cabin | Iron Teeth | 2 × 2 × 3 |  |  | 20 metal parts, 10 metal blocks | 1,500 |
+
+- **Log Firebox** and **Blower** add 250 hp each.
+- **Straw Jacket** and **Heat Coil** save 25% of the fuel for up to 1,000 hp of the generator. They don't fit a generator that boils water, which has the Boiler House for this.
+- **Drip Minder** and **Steam Governor** let 1,000 hp of the generator run without an operator, but at most half of a larger one.
+- **Drying Loft** makes treated planks or paper and **Hot Room** treated planks or coffee, without power. The generator must run at half power or more, and only one of them can use its heat. A motor does not help them.
+- **Reed Screen** at a Froth Mill and **Sealed Cabin** at a Badwater Engine keep its worker from falling ill.
+
+![Folktails: a Log Firebox and a Straw Jacket at a medium generator, a Drying Loft at a small one](pictures/09-generator-parts-folktails.jpg)
+
+![Iron Teeth: a Blower and a Heat Coil at a medium generator, a Hot Room at a small one](pictures/10-generator-parts-iron-teeth.jpg)
+
 ### Ways and joints
 
 | Building | Faction | Size | Workers | Cost | Science |
@@ -108,7 +139,7 @@ They join floors and roofs into one plant and carry its power. Beavers climb the
 | Froth Mill | Folktails | 4 × 6 × 5 | 1 | 3,000 hp | 200 gears, 150 treated planks, 100 metal blocks | 3,000 |
 
 - **Dam Wheel House** holds back one level of water. What runs over its sill turns the wheel: 600 hp for each cubic metre a second.
-- **Badwater Engine** and **Froth Mill** give up to 3,000 hp, more when the river is dirtier. The engine burns a few logs and the mill uses catalyst. A beaver has a 0.3% chance to fall ill in each hour of work there. Bots are safe.
+- **Badwater Engine** and **Froth Mill** give up to 3,000 hp, more when the river is dirtier. The engine burns a few logs and the mill uses catalyst. A beaver has a 0.3% chance to fall ill in each hour of work there, unless a Reed Screen or Sealed Cabin protects it. Bots are safe.
 
 ## Batteries
 
@@ -161,7 +192,7 @@ With Mod Settings installed:
 ## Works with other mods
 
 - **[Better Toolbar](https://steamcommunity.com/sharedfiles/filedetails/?id=3860876701)** 0.6.8 or newer: the buildings go into the game's Power group, with filters for motors, batteries and the power plant. Without it they have a toolbar group of their own.
-- **[Package Beaver](https://steamcommunity.com/sharedfiles/filedetails/?id=3865357342)** 0.4.0.0 or newer gives electricians, operators and the other workers a hat.
+- **[Package Beaver](https://steamcommunity.com/sharedfiles/filedetails/?id=3865357342)** 0.4.0.0 or newer gives electricians, plant workers, badwater workers and plate makers a hat.
 - **[Better Statistics](https://steamcommunity.com/sharedfiles/filedetails/?id=3863612334)**: filters and details for motors, plants and held back buildings.
 - **[Beaver Library](https://steamcommunity.com/sharedfiles/filedetails/?id=3865763618)**: experienced electricians give more motor points. A motor does not multiply what experience adds to the work of the beavers beside it, and its window shows the number that is left.
 
@@ -206,7 +237,7 @@ Post in the Discussions tab of the [Workshop page](https://steamcommunity.com/sh
 
 ## About
 
-- Version described: 0.6.0.2. The version history is in the Workshop page's Change Notes.
+- Version described: 0.7.0.3. The version history is in the Workshop page's Change Notes.
 - Made with the help of AI: AI tools were used to write, test and document this mod.
 - Licence: [MIT](LICENSE). You may reuse and change this code if you keep the copyright notice. It covers this repository only, not the game or other mods.
 - This is a fan-made mod. It is not made or endorsed by Mechanistry.

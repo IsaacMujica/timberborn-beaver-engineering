@@ -46,6 +46,9 @@ namespace BeaverEngineering
 
         /// <summary>Makes gas from food, so it can carry a gas dome.</summary>
         [Serialize] public bool Ferments { get; init; }
+
+        /// <summary>How many parts can stand against it.</summary>
+        [Serialize] public int PartPlaces { get; init; }
     }
 
     /// <summary>It only works side by side with one of these buildings.</summary>

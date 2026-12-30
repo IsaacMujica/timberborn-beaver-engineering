@@ -2,7 +2,7 @@
   <!-- Beaver Engineering. Game DLLs are referenced in place (Private=false); nothing from the game is copied into the package. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <Version>0.6.0.2</Version>
+    <Version>0.7.0.3</Version>
     <DebugType>none</DebugType>
     <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
