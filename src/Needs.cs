@@ -53,11 +53,13 @@ namespace BeaverEngineering
     {
         private readonly List<BlockObject> _here = new List<BlockObject>();
         private readonly IBlockService _blocks;
+        private readonly PreviewBlockService _previews;
         private readonly ILoc _loc;
 
-        public FloorFirstValidator(IBlockService blocks, ILoc loc)
+        public FloorFirstValidator(IBlockService blocks, PreviewBlockService previews, ILoc loc)
         {
             _blocks = blocks;
+            _previews = previews;
             _loc = loc;
         }
 
@@ -68,6 +70,15 @@ namespace BeaverEngineering
             if (!blockObject.IsPreview || blockObject.GetComponent<BeaverEngineeringMachineFloorSpec>() == null) return true;
             foreach (var tile in blockObject.PositionedBlocks.GetAllCoordinates())
             {
+                // A dragged area offers a floor at every tile. The game checks them one after another and shows each
+                // one it accepted, so refusing what overlaps an accepted one lays the pieces side by side.
+                foreach (var other in _previews.GetPreviewsAt(tile))
+                {
+                    if (other == blockObject || other.GetComponent<BeaverEngineeringMachineFloorSpec>() == null) continue;
+                    errorMessage = _loc.T("BeaverEngineering.FloorFirst");
+                    return false;
+                }
+
                 // A block without occupation, as the road through a gatehouse, stays free.
                 _here.Clear();
                 _blocks.GetIntersectingObjectsAt(tile, BlockOccupations.All, _here);

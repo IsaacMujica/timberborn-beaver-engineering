@@ -568,6 +568,8 @@
   "BeaverEngineeringPlantPartSpec": {},
   "BeaverEngineeringStandsOnSpec": {
     "TemplateNames": [
+      "EngMachineFloorSmall.Folktails",
+      "EngMachineFloorMedium.Folktails",
       "EngMachineFloor.Folktails"
     ],
     "OneLevelBelow": false,

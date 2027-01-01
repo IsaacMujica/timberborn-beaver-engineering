@@ -183,7 +183,7 @@
   },
   "PlaceableBlockObjectSpec": {
     "ToolGroupId": "Power",
-    "ToolOrder": 120,
+    "ToolOrder": 118,
     "ToolShape": "Square",
     "Layout": "Single",
     "CustomPivot": {

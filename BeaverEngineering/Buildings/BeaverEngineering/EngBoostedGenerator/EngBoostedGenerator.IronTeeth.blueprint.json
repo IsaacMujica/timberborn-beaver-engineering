@@ -568,6 +568,8 @@
   "BeaverEngineeringPlantPartSpec": {},
   "BeaverEngineeringStandsOnSpec": {
     "TemplateNames": [
+      "EngMachineFloorSmall.IronTeeth",
+      "EngMachineFloorMedium.IronTeeth",
       "EngMachineFloor.IronTeeth"
     ],
     "OneLevelBelow": false,

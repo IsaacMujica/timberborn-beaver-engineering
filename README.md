@@ -36,7 +36,7 @@ No other mod is needed.
 | Mk II | 4 times | 6.25 times | 2 |
 | Mk III | 8 times | 15.6 times | 4 |
 
-- A motor helps one workshop or mine, and one motor is enough for it. Its back, the side with the belt, must touch the building.
+- A motor helps one workshop or mine, and one motor is enough for it. Its back, the side with the belt, must touch the building. While you place or select a motor, coloured squares show that side: green with a workshop or mine there, orange without.
 - A building that uses little or no power counts as 50 hp for each worker place.
 - Motors only help beavers, not bots, and not the making of science.
 - Each electrician at work gives 8 motor points. A settlement can use 80 at most, one less for every beaver or bot above 60, and never less than 40.
@@ -47,7 +47,7 @@ No other mod is needed.
 
 ## Power plant
 
-Generators stand on **Machine Floor**. Lay the floor first: a machine waits until all of it is finished, and a floor under a machine can't be removed. Pieces that touch make one plant. The Template Maker makes the Riveted Plates for it, two from a metal block and a plank.
+Generators stand on **Machine Floor**. Lay the floor first: a machine waits until all of it is finished, and a floor under a machine can't be removed. It comes in three sizes, and you can drag to lay many pieces at once. Pieces that touch make one plant. The Template Maker makes the Riveted Plates for it, two from a metal block and a plank.
 
 | Generator | Faction | Size | Makes | Uses in a full day | Cost | Science |
 |---|---|---|---|---|---|---|
@@ -81,6 +81,8 @@ A generator burns only as much as the grid needs. The fuel in the table is for a
 | Fuel Tank | Both | 4 × 4 × 4 |  | 40 treated planks, 30 metal blocks | 1,000 |
 | Gas Dome | Both | 4 × 4 × 3 |  | 40 planks, 20 treated planks, 15 metal blocks | 1,500 |
 | Machine Floor | Both | 4 × 4 × 1 |  | 10 logs, 10 planks, 16 riveted plates | 500 |
+| Medium Machine Floor | Both | 2 × 2 × 1 |  | 3 logs, 3 planks, 4 riveted plates | 0 |
+| Small Machine Floor | Both | 1 × 1 × 1 |  | 1 log, 1 plank, 1 riveted plate | 0 |
 | Repair Shop | Both | 4 × 4 × 3 | 1 | 50 planks, 40 gears, 40 metal blocks | 4,000 |
 | Template Maker | Both | 2 × 3 × 3 | 1 | 30 planks, 20 gears, 15 metal blocks | 500 |
 
@@ -237,7 +239,7 @@ Post in the Discussions tab of the [Workshop page](https://steamcommunity.com/sh
 
 ## About
 
-- Version described: 0.7.0.3. The version history is in the Workshop page's Change Notes.
+- Version described: 0.7.1.0. The version history is in the Workshop page's Change Notes.
 - Made with the help of AI: AI tools were used to write, test and document this mod.
 - Licence: [MIT](LICENSE). You may reuse and change this code if you keep the copyright notice. It covers this repository only, not the game or other mods.
 - This is a fan-made mod. It is not made or endorsed by Mechanistry.

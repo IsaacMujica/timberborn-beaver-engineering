@@ -173,7 +173,7 @@
     "ToolGroupId": "Power",
     "ToolOrder": 121,
     "ToolShape": "Square",
-    "Layout": "Single",
+    "Layout": "Rectangle",
     "CustomPivot": {
       "HasCustomPivot": false,
       "Coordinates": {

@@ -1,4 +1,4 @@
-using Bindito.Core;
+﻿using Bindito.Core;
 using BuildingKit;
 using Timberborn.Automation;
 using Timberborn.BlockSystem;
@@ -48,6 +48,7 @@ namespace BeaverEngineering
             Bind<StackBattery>().AsTransient();
             Bind<StandsOnSite>().AsTransient();
             Bind<MachineFloor>().AsTransient();
+            Bind<MotorMarker>().AsTransient();
             Bind<DamWheel>().AsTransient();
             Bind<Touches>().AsTransient();
             Bind<LoadFollower>().AsTransient();
@@ -95,6 +96,7 @@ namespace BeaverEngineering
             {
                 var builder = new TemplateModule.Builder();
                 builder.AddDecorator<BeaverEngineeringMotorSpec, Motor>();
+                builder.AddDecorator<BeaverEngineeringMotorSpec, MotorMarker>();
                 builder.AddDecorator<BeaverEngineeringElectriciansHallSpec, ElectriciansHall>();
                 // The same two the game gives to its power wheels: work inside, or wait inside.
                 builder.AddDecorator<BeaverEngineeringElectriciansHallSpec, WorkWorkplaceBehavior>();
@@ -135,6 +137,11 @@ namespace BeaverEngineering
                 builder.AddDecorator<BeaverEngineeringPlantStoreSpec, PlantStore>();
                 builder.AddDedicatedDecorator(_storeInventory);
                 builder.AddDecorator<PlantStore, FillInputHaulBehaviorProvider>();
+                // The game gives a hauler's job and its provider together. A provider without its job
+                // hands a hauler an empty job, and the game crashes. Emptiable brings two more providers.
+                builder.AddDecorator<PlantStore, FillInputWorkplaceBehavior>();
+                builder.AddDecorator<PlantStore, EmptyInventoriesWorkplaceBehavior>();
+                builder.AddDecorator<PlantStore, RemoveUnwantedStockWorkplaceBehavior>();
                 builder.AddDecorator<PlantStore, Emptiable>();
                 builder.AddDecorator<PlantStore, AutoEmptiable>();
             }

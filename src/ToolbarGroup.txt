@@ -21,6 +21,10 @@ EngWeightTowerRoofed.Folktails
 EngWeightTowerRoofed.IronTeeth
 EngTemplateMaker.Folktails
 EngTemplateMaker.IronTeeth
+EngMachineFloorSmall.Folktails
+EngMachineFloorSmall.IronTeeth
+EngMachineFloorMedium.Folktails
+EngMachineFloorMedium.IronTeeth
 EngMachineFloor.Folktails
 EngMachineFloor.IronTeeth
 EngBoiledGenerator.Folktails
